@@ -46,17 +46,16 @@ export class Datos_compañiaComponent implements OnInit, OnChanges {
 
     this.esFavorito = !this.esFavorito;
     this.favoritoCambio.emit(this.esFavorito);
-    console.log(`voy a enviar este company Symbol`, this.companySymbol);
     if (this.esFavorito) {
       // Añadir a favoritos
       this.listaCarteraService.anadirAFavoritos(this.companySymbol).subscribe({
-        next: res => console.log('Añadido a favoritos:', res),
+        next: res => {} ,
         error: err => console.error('Error al añadir favorito', err)
       });
     } else {
       // Eliminar de favoritos
       this.listaCarteraService.borrarFavorito(this.companySymbol).subscribe({
-        next: () => console.log('Favorito eliminado'),
+        next: () => {},
         error: err => console.error('Error al eliminar favorito', err)
       });
     }

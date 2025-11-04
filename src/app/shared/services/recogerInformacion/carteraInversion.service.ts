@@ -33,4 +33,10 @@ export class CarteraInversionService {
     const headers = new HttpHeaders({ 'companySymbol': companySymbol });
     return this.http.get<boolean>(`${environment.BaseApiUrl}cartera/comprobar`, { headers });
   }
+
+  contarResultados():Observable<number>
+  {
+    return this.http.get<number>(`${environment.BaseApiUrl}cartera/contar`);
+  }
+
 }

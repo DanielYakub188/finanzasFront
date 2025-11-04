@@ -33,4 +33,12 @@ export class SectorMercadoService {
     return this.http.get<respuestaSector[]>(`${environment.BaseApiUrl}sector/consulta`,{headers})
 
   }
+  contarNumeroResultados(sector:string,pais:string,bolsa:string):Observable<number>
+  {
+    const headers = new HttpHeaders({
+      pais,sector,bolsa
+    });
+    return this.http.get<number>(`${environment.BaseApiUrl}sector/contar`,{headers})
+  }
+
 }

@@ -1,12 +1,15 @@
-<main class="bg-black">
-<div class="container my-2">
-  <app-tablaCarteraAcciones [pagina]="pagina" [empresas]="listaCartera"></app-tablaCarteraAcciones>
-</div>
+<div class="container mt-4 p-4 rounded shadow-lg dark-container">
+<app-tablaConsulta 
+[empresas]="this.listaCartera" 
+[titulo]="'Cartera de inversion: '" 
+[pagina]="this.pagina"
+[numeroDeResultados]="this.numeroResultados"
+></app-tablaConsulta>
+
 <div class="d-flex justify-content-center align-items-center mt-2">
   <button class="btn btn-secondary me-2" (click)="paginaAnterior()" [disabled]="pagina === 0">
     Anterior
   </button>
   <span class="mx-2 page-indicator">Página {{ pagina + 1 }}</span>
-  <button class="btn btn-primary ms-2" (click)="siguientePagina()">Siguiente</button>
+  <button class="btn btn-primary ms-2" (click)="siguientePagina()" [disabled]="!tieneMasPaginas">Siguiente</button>
 </div>
-</main>

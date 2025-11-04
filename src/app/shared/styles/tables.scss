@@ -21,7 +21,7 @@ h4 {
   th, td {
     text-align: left;
     vertical-align: middle;
-    padding: 0.5rem;
+    padding: 0.4rem;
     height: 46px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -45,14 +45,14 @@ h4 {
     background-color: #333338;
   }
 
-  th:nth-child(1), td:nth-child(1) { width: 70px; }
-  th:nth-child(2), td:nth-child(2) { width: 120px; }
-  th:nth-child(3), td:nth-child(3) { width: 150px; }
-  th:nth-child(5), td:nth-child(5) { width: 150px; }
+  th:nth-child(1), td:nth-child(1) { width: 60px; }
+  th:nth-child(2), td:nth-child(2) { width: 115px; }
+  th:nth-child(3), td:nth-child(3) { width: 90px; }
+  th:nth-child(5), td:nth-child(5) { width: 130px; }
 
   th:nth-child(n+4):nth-child(-n+14),
   td:nth-child(n+4):nth-child(-n+13) {
-    width: 100px;
+    width: 80px;
   }
 }
 
@@ -74,13 +74,39 @@ h4 {
   color:red;
   font-weight: 600;
 }
-
-/* Columnas fijas */
-th:nth-child(1), td:nth-child(1) { width: 45px; }
-th:nth-child(2), td:nth-child(2) { width: 100px; }
-th:nth-child(3), td:nth-child(3) { width: 200px; }
-th:nth-child(5), td:nth-child(5) { width: 150px; }
-th:nth-child(n+4):nth-child(-n+14),
-td:nth-child(n+4):nth-child(-n+13) { width: 105px; }
-
 .link{color: white; text-decoration: underline; cursor:pointer;}
+
+/* === COLORES DE TEXTO === */
+h4, label {
+  color: #e0e0e0;
+}
+
+.text-accent {
+  color: #4dabf7 !important; /* azul brillante */
+}
+/* === SCROLLBAR OSCURA === */
+::-webkit-scrollbar {
+  width: 10px;               /* ancho de la barra vertical */
+  height: 10px;              /* alto de la barra horizontal */
+}
+
+::-webkit-scrollbar-track {
+  background: #1f1f23;       /* color del track (fondo) */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3a3a3f, #2b2b2f); /* degradado sutil */
+  border-radius: 10px;
+  border: 2px solid #1f1f23; /* borde oscuro que da efecto de profundidad */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #4dabf7, #007bff); /* brillo azul al pasar el ratón */
+}
+
+/* Para Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3f #1f1f23;
+}

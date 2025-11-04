@@ -9,15 +9,15 @@ import { ImportarService } from '../../shared/services/importar.service';
   templateUrl: './importar.component.html',
   styleUrls: ['./importar.component.scss']
 })
-export class ImportarComponent implements OnInit {
+export class ImportarComponent {
 
   selectedFile: File | null = null;
-  isDragOver = false;
   showError = false;
-
-  constructor(private importService: ImportarService) { }
-
-  ngOnInit() { }
+  isDragOver = false;
+  isLoading = false; // 🔹 Nueva variable para el overlay de carga
+  terminado = false;
+  error = false;
+  constructor(private importarService: ImportarService) {}
 
   onDragOver(event: DragEvent) {
     event.preventDefault();
@@ -25,25 +25,30 @@ export class ImportarComponent implements OnInit {
   }
 
   onDragLeave(event: DragEvent) {
+    event.preventDefault();
     this.isDragOver = false;
   }
 
   onDrop(event: DragEvent) {
     event.preventDefault();
     this.isDragOver = false;
-
-    const files = event.dataTransfer?.files;
-    if (files && files.length > 0) {
-      this.selectedFile = files[0];
+    const file = event.dataTransfer?.files[0];
+    if (file && file.name.endsWith('.xlsm')) {
+      this.selectedFile = file;
       this.showError = false;
+    } else {
+      this.showError = true;
     }
   }
 
-  onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.selectedFile = input.files[0];
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file && file.name.endsWith('.xlsm')) {
+      this.selectedFile = file;
       this.showError = false;
+    } else {
+      this.showError = true;
+      this.selectedFile = null;
     }
   }
 
@@ -52,6 +57,19 @@ export class ImportarComponent implements OnInit {
       this.showError = true;
       return;
     }
-    this.importService.sendImportCvs(this.selectedFile);
+
+    this.isLoading = true; // 🔹 Mostrar overlay de carga
+
+    this.importarService.sendImportCvs(this.selectedFile).subscribe({
+      next: (res) => {
+        this.isLoading = false; // 🔹 Ocultar overlay
+        this.terminado = true;
+      },
+      error: (err) => {
+        console.error('Error al importar', err);
+        this.isLoading = false; // 🔹 Ocultar overlay
+        this.error = true;
+      }
+    });
   }
 }

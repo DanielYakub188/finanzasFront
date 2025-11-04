@@ -1,10 +1,14 @@
 <!-- Tabla de resultados con colores, percentFix y ordenable -->
 <div class="table-responsive mt-3">
+  <h4 class="mb-4 text-left text-accent fw-semibold">{{titulo}}</h4>
+  <h6 *ngIf="numeroDeResultados>=0"> Numero de resultados: {{this.numeroDeResultados}}</h6>
   <table class="table table-dark table-striped table-hover table-fixed">
     <thead>
       <tr>
+        <th *ngIf="indice" (click)="sortBy('indice')">#</th>
         <th title="Symbol" (click)="sortBy('companySymbol')">Symbol</th>
         <th title="Nombre" (click)="sortBy('companyName')">Nombre</th>
+        <th *ngIf="paises" title="Pais" (click)="sortBy('pais')">Pais</th>
         <th title="Situación Caja" (click)="sortBy('situacionCaja')">Situación Caja</th>
         <th title="PER TTM" (click)="sortBy('perTtm')">PER TTM</th>
         <th title="EV/FCF" (click)="sortBy('evFcf')">EV/FCF</th>
@@ -15,14 +19,20 @@
         <th title="Margen Neto" (click)="sortBy('margenNeto')">Margen Neto</th>
         <th title="Dividend Yield" (click)="sortBy('dividendYieldTtm')">Dividend Yield</th>
         <th title="Payout Ratio" (click)="sortBy('PayoutRatioTtm')">Payout Ratio</th>
+
+        <th *ngIf="favorito" title="Favoritos"></th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let empresa of this.empresas; let i = index">
-        <td [routerLink]="['/compañia', empresa.companySymbol]" class="link" >{{ empresa.companySymbol }}</td>
-        <td>{{ empresa.companyName }}</td>
 
-        <td [ngClass]="getColorSituacionCaja(empresa.situacionCaja)">{{ empresa.situacionCaja ?? '-' }}</td>
+        
+        <td *ngIf="indice">{{ i + 1 + (pagina * 10) }}</td>
+
+        <td [routerLink]="['/compañia', empresa.companySymbol]" class="link" >{{ empresa.companySymbol }}</td>
+        <td [title]="empresa.companyName" >{{ empresa.companyName }}</td>
+        <td *ngIf="paises" class="link" [routerLink]="['/pais', empresa.pais]" [title]="empresa.pais">{{empresa.pais}}</td>
+        <td [title]="empresa.situacionCaja" [ngClass]="getColorSituacionCaja(empresa.situacionCaja)">{{ empresa.situacionCaja ?? '-' }}</td>
         <td [ngClass]="getColorPER(empresa.perTtm)">{{ empresa.perTtm | number:'1.2-2' }}</td>
         <td [ngClass]="getColorEVFCF(empresa.evFcf)">{{ empresa.evFcf | number:'1.2-2' }}</td>
         <td [ngClass]="getColorROCE(empresa.roce)">{{ empresa.roce | percentFix }}</td>
@@ -31,8 +41,15 @@
         <td [ngClass]="getColorMargenBruto(empresa.margenBruto)">{{ empresa.margenBruto | percentFix }}</td>
         <td [ngClass]="getColorMargenNeto(empresa.margenNeto)">{{ empresa.margenNeto | percentFix }}</td>
         <td [ngClass]="getColorDividendYield(empresa.dividendYieldTtm)">{{ empresa.dividendYieldTtm | percentFix }}</td>
-        <td [ngClass]="getColorPayoutRatio(empresa.PayoutRatioTtm)">{{ empresa.PayoutRatioTtm | percentFix }}</td>
+        <td [ngClass]="getColorPayoutRatio(empresa.payoutRatioTtm)">{{ empresa.payoutRatioTtm | percentFix }}</td>
+        <td *ngIf="favorito">       <!-- Favorito -->
+      <button type="button" class="btn btn-icon favorito-btn"
+              title="Marcar el valor como favorito"
+              (click)="toggleFavorito(i)">
+        <i [ngClass]="favorito ? 'bi bi-star-fill text-warning' : 'bi bi-star text-light'"></i>
+      </button> </td>
       </tr>
     </tbody>
   </table>
+  
 </div>

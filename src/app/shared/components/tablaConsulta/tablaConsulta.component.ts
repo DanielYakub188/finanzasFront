@@ -6,24 +6,41 @@ import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-tablaConsulta',
-  standalone:true,
-  imports:[CommonModule, PercentFixPipe, RouterLink],
+  standalone: true,
+  imports: [CommonModule, PercentFixPipe, RouterLink],
   templateUrl: './tablaConsulta.component.html',
   styleUrls: ['./tablaConsulta.component.scss']
 })
 export class TablaConsultaComponent implements OnInit {
-  
+
 
   @Input() empresas: respuestaSector[] = [];
-  @Input() sectorName: string | null = null;
+  @Input() titulo: string | null = null;
   @Input() pagina: number = 0;
+
+  @Input() indice: boolean = false;
+  @Input() favorito: boolean = false;
+  @Input() paises: boolean = false;
+
+  @Input() numeroDeResultados: number = -1;
+
 
   // Orden
   sortColumn: string | null = null;
   sortAsc: boolean = true;
-  
-  ngOnInit() {}
 
+  ngOnInit() { }
+
+  // Estados locales de favoritos (índices)
+  favoritosSeleccionados = new Set<number>();
+
+  toggleFavorito(index: number) {
+    if (this.favoritosSeleccionados.has(index)) {
+      this.favoritosSeleccionados.delete(index);
+    } else {
+      this.favoritosSeleccionados.add(index);
+    }
+  }
   // === MÉTODOS DE COLOR SEGÚN RANGO ===
   getColorPER(per: number | null | undefined): string {
     if (per == null) return 'gris';
@@ -44,7 +61,7 @@ export class TablaConsultaComponent implements OnInit {
   getColorSituacionCaja(situacion: string | null | undefined): string {
     if (!situacion) return 'gris';
     return situacion.toUpperCase().includes('CAJA NETA') ? 'verde' :
-           situacion.toUpperCase().includes('DEUDA NETA') ? 'rojo' : 'gris';
+      situacion.toUpperCase().includes('DEUDA NETA') ? 'rojo' : 'gris';
   }
 
   getColorROCE(roce: number | null | undefined): string {
@@ -72,7 +89,7 @@ export class TablaConsultaComponent implements OnInit {
     if (value == null || value === 0) return 'gris';
     if (value < 0) return 'rojo';
     if (value > 0 && value <= 40) return 'amarillo';
-    if(value > 40) return 'verde';
+    if (value > 40) return 'verde';
     return 'verde';
   }
 

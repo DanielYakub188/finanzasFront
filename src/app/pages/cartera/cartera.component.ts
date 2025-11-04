@@ -1,13 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { TablaListaEmpresasComponent } from '../../shared/components/tablaListaEmpresas/tablaListaEmpresas.component';
 import { CarteraInversionService } from '../../shared/services/recogerInformacion/carteraInversion.service';
 import { respuestaSector } from '../../shared/modells/respuestaSector-interface';
-import { TablaCarteraAccionesComponent } from '../../shared/components/tablaCarteraAcciones/tablaCarteraAcciones.component';
+import { TablaConsultaComponent } from '../../shared/components/tablaConsulta/tablaConsulta.component';
 @Component({
   selector: 'app-cartera',
   standalone: true,
-  imports: [CommonModule, TablaCarteraAccionesComponent],
+  imports: [CommonModule, TablaConsultaComponent],
   templateUrl: './cartera.component.html',
   styleUrls: ['./cartera.component.scss']
 })
@@ -17,7 +16,13 @@ export class CarteraComponent implements OnInit {
 
   listaCartera: respuestaSector[] = []
 
-  pagina = 0;
+  indice: number = 1;
+  pagina: number = 0;
+
+  numeroResultados: number = 0;
+  resultadosPorPagina: number = 10;
+  tieneMasPaginas: boolean = true;
+
 
   ngOnInit() {
     this.cargarCartera();
@@ -28,11 +33,26 @@ export class CarteraComponent implements OnInit {
       next: (data) => (this.listaCartera = data),
       error: (err) => console.error('Error al cargar cartera:', err),
     });
+
+    this.carteraService.contarResultados().subscribe({
+      next: (data) => {
+        this.numeroResultados = data
+
+        // Actualiza si hay más páginas disponibles
+        const maxPagina = Math.ceil(this.numeroResultados / this.resultadosPorPagina) - 1;
+        this.tieneMasPaginas = this.pagina < maxPagina;
+      },
+      error: (err) => { console.error('Error al contar resultados', err) }
+    })
   }
 
+
   siguientePagina() {
-    this.pagina++;
-    this.cargarCartera();
+    const maxPagina = Math.ceil(this.numeroResultados / this.resultadosPorPagina) - 1;
+    if (this.pagina < maxPagina) {
+      this.pagina++;
+      this.cargarCartera();
+    }
   }
 
   paginaAnterior() {

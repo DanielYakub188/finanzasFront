@@ -11,6 +11,5 @@ export interface respuestaSector {
     margenBruto: number;
     margenNeto: number;
     dividendYieldTtm: number;
-    PayoutRatioTtm: number;
-    payoutRatioTtm:number;
+    payoutRatioTtm: number;
 }
