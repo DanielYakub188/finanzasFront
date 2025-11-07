@@ -21,6 +21,7 @@ export class TablaConsultaComponent implements OnInit {
   @Input() indice: boolean = false;
   @Input() favorito: boolean = false;
   @Input() paises: boolean = false;
+  @Input() sectores: boolean = false;
 
   @Input() numeroDeResultados: number = -1;
 

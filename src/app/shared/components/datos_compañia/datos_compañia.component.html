@@ -31,7 +31,7 @@
         <div class="dato-item"><strong>Moneda:</strong><span>{{ datosCompania?.moneda }}</span></div>
         <div class="dato-item"><strong>Bolsa:</strong><span id="link"[routerLink]="['/bolsa', datosCompania.bolsa]">{{ datosCompania?.bolsa }}</span></div>
         <div class="dato-item"><strong>Sector:</strong><span id="link" [routerLink]="['/sector', datosCompania.sector]"> {{ datosCompania?.sector }}</span></div>
-        <div class="dato-item"><strong>Industria:</strong><span>{{ datosCompania?.industria }}</span></div>
+        <div class="dato-item"><strong>Industria:</strong><span id="link" [routerLink]="['/industria',datosCompania.industria]">{{ datosCompania?.industria }}</span></div>
       </div>
       <!-- Columna 2 -->
       <div class="col-md-6">

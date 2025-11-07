@@ -9,6 +9,7 @@
         <th title="Symbol" (click)="sortBy('companySymbol')">Symbol</th>
         <th title="Nombre" (click)="sortBy('companyName')">Nombre</th>
         <th *ngIf="paises" title="Pais" (click)="sortBy('pais')">Pais</th>
+        <th *ngIf="sectores" title="Sectores" (click)="sortBy('sector')">Sector</th>
         <th title="Situación Caja" (click)="sortBy('situacionCaja')">Situación Caja</th>
         <th title="PER TTM" (click)="sortBy('perTtm')">PER TTM</th>
         <th title="EV/FCF" (click)="sortBy('evFcf')">EV/FCF</th>
@@ -32,6 +33,7 @@
         <td [routerLink]="['/compañia', empresa.companySymbol]" class="link" >{{ empresa.companySymbol }}</td>
         <td [title]="empresa.companyName" >{{ empresa.companyName }}</td>
         <td *ngIf="paises" class="link" [routerLink]="['/pais', empresa.pais]" [title]="empresa.pais">{{empresa.pais}}</td>
+        <td *ngIf="sectores" class="link"[routerLink]="['/sector', empresa.sector]" [title]="empresa.sector" >{{empresa.sector}}</td>
         <td [title]="empresa.situacionCaja" [ngClass]="getColorSituacionCaja(empresa.situacionCaja)">{{ empresa.situacionCaja ?? '-' }}</td>
         <td [ngClass]="getColorPER(empresa.perTtm)">{{ empresa.perTtm | number:'1.2-2' }}</td>
         <td [ngClass]="getColorEVFCF(empresa.evFcf)">{{ empresa.evFcf | number:'1.2-2' }}</td>

@@ -27,6 +27,8 @@ export class SectorBolsaComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    
+    this.pagina=0;
     this.bolsaName = this.route.snapshot.paramMap.get('name');
     this.contarResultados();
   }
@@ -56,7 +58,7 @@ export class SectorBolsaComponent implements OnInit {
   contarResultados() {
     if (!this.bolsaName) return;
 
-    this.sectorService.contarNumeroResultados('', '', this.bolsaName).subscribe({
+    this.sectorService.contarNumeroResultados('', '', this.bolsaName,"").subscribe({
       next: (data) => {
         this.numeroResultados = data;
         // Reinicia a la primera página siempre que se cuenta

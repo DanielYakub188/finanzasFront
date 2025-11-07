@@ -5,6 +5,7 @@ export interface respuestaSector {
     situacionCaja: string | null;
     evFcf: number;
     pais:string;
+    sector:string;
     roce: number;
     ratioDeuda: number;
     liquidez: number;

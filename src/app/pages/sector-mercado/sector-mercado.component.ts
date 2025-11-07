@@ -26,6 +26,8 @@ export class SectorMercadoComponent implements OnInit {
   constructor(private route: ActivatedRoute, private sectorService: SectorMercadoService) { }
 
   ngOnInit() {
+    
+    this.pagina=0;
     this.sectorName = this.route.snapshot.paramMap.get('name');
     this.cargarEmpresas();
     this.contarResultados();
@@ -67,7 +69,7 @@ export class SectorMercadoComponent implements OnInit {
   }
   contarResultados() {
     if (!this.sectorName) return;
-    this.sectorService.contarNumeroResultados(this.sectorName, "", "").subscribe({
+    this.sectorService.contarNumeroResultados(this.sectorName, "", "","").subscribe({
       next: (data) => {
         this.numeroResultados = data;
       },

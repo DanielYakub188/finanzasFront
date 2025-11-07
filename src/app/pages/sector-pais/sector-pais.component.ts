@@ -17,7 +17,7 @@ export class SectorPaisComponent implements OnInit {
   pais: string | null = null;
   empresasSector: respuestaSector[] = [];
   indice: number = 1;
-  pagina: number = 0;
+  pagina: number = 1;
 
   numeroResultados: number = 0;
   resultadosPorPagina: number = 10;
@@ -26,6 +26,7 @@ export class SectorPaisComponent implements OnInit {
   constructor(private route: ActivatedRoute, private sectorService: SectorMercadoService) { }
 
   ngOnInit() {
+    this.pagina=0;
     this.pais = this.route.snapshot.paramMap.get('name');
     this.cargarEmpresas();
     this.contarResultados();
@@ -69,7 +70,7 @@ export class SectorPaisComponent implements OnInit {
 
   contarResultados() {
     if (!this.pais) return;
-    this.sectorService.contarNumeroResultados("", this.pais, "").subscribe({
+    this.sectorService.contarNumeroResultados("", this.pais, "","").subscribe({
       next: (data) => {
         this.numeroResultados = data;
       },
